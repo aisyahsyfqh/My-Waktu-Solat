@@ -1,32 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardPrayerItem"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="8dp"
-    app:cardBackgroundColor="@color/card_background"
-    app:cardCornerRadius="12dp"
+    android:layout_marginBottom="@dimen/prayer_item_margin"
+    app:cardBackgroundColor="#E8F0EB"
+    app:cardCornerRadius="@dimen/prayer_item_corner"
     app:cardElevation="2dp"
-    app:strokeColor="@color/divider_color"
+    app:strokeColor="#D5E3DB"
     app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="72dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="14dp">
+        android:paddingStart="@dimen/prayer_item_padding"
+        android:paddingEnd="@dimen/prayer_item_padding"
+        android:paddingTop="@dimen/prayer_item_padding_vertical"
+        android:paddingBottom="@dimen/prayer_item_padding_vertical">
 
         <TextView
             android:id="@+id/tvPrayerName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
+            android:textColor="#315E50"
+            android:textSize="@dimen/prayer_name_size"
             android:textStyle="bold"
             tools:text="Subuh" />
 
@@ -34,13 +38,13 @@
             android:id="@+id/tvNextBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="12dp"
+            android:layout_marginEnd="14dp"
             android:background="@drawable/bg_next_badge"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="3dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
             android:text="NEXT"
-            android:textColor="@color/white"
-            android:textSize="10sp"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/prayer_badge_size"
             android:textStyle="bold"
             android:visibility="gone"
             tools:visibility="visible" />
@@ -49,10 +53,10 @@
             android:id="@+id/tvPrayerTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/primary"
-            android:textSize="17sp"
+            android:textColor="#174F4B"
+            android:textSize="@dimen/prayer_time_size"
             android:textStyle="bold"
-            tools:text="05:48 AM" />
+            tools:text="05:55 AM" />
 
     </LinearLayout>
 

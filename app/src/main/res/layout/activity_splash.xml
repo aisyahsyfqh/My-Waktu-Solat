@@ -1,6 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#F5F7FA"
+    android:padding="24dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <ImageView
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:src="@drawable/splash_logo"
+        android:contentDescription="My Waktu Solat Logo"
+        android:scaleType="fitCenter" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="My Waktu Solat"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#0F5257"
+        android:layout_marginTop="16dp" />
+
+    <View
+        android:layout_width="48dp"
+        android:layout_height="3dp"
+        android:background="#E0A96D"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Your Daily Prayer Time Companion"
+        android:textSize="14sp"
+        android:textColor="#6B7280"
+        android:layout_marginTop="12dp" />
+
+</LinearLayout>

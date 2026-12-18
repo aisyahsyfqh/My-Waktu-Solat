@@ -11,27 +11,25 @@ import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.mywaktusolat.R
 import com.example.mywaktusolat.databinding.FragmentHomeBinding
+import com.example.mywaktusolat.ui.settings.SettingsViewModel
 import com.example.mywaktusolat.utils.TimeUtils
 
-/**
- * HomeFragment displays prayer times, live countdown timer, and zone/date details.
- * Uses ViewBinding and shares MainViewModel with MainActivity.
- */
 class HomeFragment : Fragment() {
 
-    // ViewBinding backing property (cleared in onDestroyView)
+    // ViewBinding
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
-    // Shared ViewModel scoped to Activity lifecycle
+    // Shared ViewModels
     private val viewModel: MainViewModel by activityViewModels()
+    private val settingsViewModel: SettingsViewModel by activityViewModels()
 
-    // RecyclerView Adapter for prayer times list
+    // Prayer times adapter
     private lateinit var adapter: PrayerAdapter
 
-    /**
-     * Inflates XML layout via ViewBinding.
-     */
+    // Prevent observer updates from triggering the switch listener
+    private var isUpdatingReminderSwitch = false
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -41,108 +39,140 @@ class HomeFragment : Fragment() {
         return binding.root
     }
 
-    /**
-     * Called after View hierarchy is created. Sets up RecyclerView, observers, and click listeners.
-     */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         setupRecyclerView()
         observeViewModel()
         setupListeners()
     }
 
-    /**
-     * Initializes RecyclerView with LinearLayoutManager and PrayerAdapter.
-     */
+    // Initialize RecyclerView
     private fun setupRecyclerView() {
         adapter = PrayerAdapter()
-        binding.rvPrayerTimes.layoutManager = LinearLayoutManager(requireContext())
+
+        binding.rvPrayerTimes.layoutManager =
+            LinearLayoutManager(requireContext())
+
         binding.rvPrayerTimes.adapter = adapter
     }
 
-    /**
-     * Observes LiveData streams emitted by MainViewModel to update UI elements reactively.
-     */
+    // Observe ViewModel data
     private fun observeViewModel() {
-        // Observe zone code, state, and area name
+
+        // Observe zone code, state, and area
         viewModel.zoneCode.observe(viewLifecycleOwner) { code ->
+
             val name = viewModel.zoneName.value ?: ""
             val state = viewModel.zoneState.value ?: ""
+
             binding.tvZoneCode.text = "$code - $state"
             binding.tvZoneArea.text = name
         }
 
-        // Observe Gregorian formatted date
+        // Observe Gregorian date
         viewModel.gregorianDateText.observe(viewLifecycleOwner) { dateStr ->
             binding.tvGregorianDate.text = dateStr
         }
 
-        // Observe Hijri date string
+        // Observe Hijri date
         viewModel.hijriDateText.observe(viewLifecycleOwner) { hijriStr ->
             binding.tvHijriDate.text = hijriStr
         }
 
-        // Observe next prayer target info
+        // Observe next prayer information
         viewModel.nextPrayerInfo.observe(viewLifecycleOwner) { nextInfo ->
+
             if (nextInfo != null) {
                 binding.tvNextPrayerName.text = nextInfo.nameMalay
-                val timeStr = TimeUtils.formatTime(nextInfo.targetTimestamp)
+
+                val timeStr =
+                    TimeUtils.formatTime(nextInfo.targetTimestamp)
+
                 binding.tvNextPrayerTime.text = "Target: $timeStr"
             }
         }
 
-        // Observe live countdown string (updated every second)
+        // Observe countdown timer
         viewModel.countdownText.observe(viewLifecycleOwner) { countdownStr ->
             binding.tvCountdownTimer.text = countdownStr
         }
 
-        // Observe formatted list of prayer display items
+        // Observe prayer times list
         viewModel.prayerList.observe(viewLifecycleOwner) { list ->
             adapter.submitList(list)
         }
 
-        // Observe loading indicator visibility
+        // Observe loading indicator
         viewModel.isLoading.observe(viewLifecycleOwner) { isLoading ->
-            binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
+            binding.progressBar.visibility =
+                if (isLoading) View.VISIBLE else View.GONE
         }
 
-        // Observe offline mode banner visibility
+        // Observe offline cache banner
+        // Keep the banner visible in both online and offline conditions
         viewModel.isOffline.observe(viewLifecycleOwner) { isOffline ->
-            binding.cardOfflineBanner.visibility = if (isOffline) View.VISIBLE else View.GONE
+
+            binding.cardOfflineBanner.visibility = View.VISIBLE
+
+            binding.tvOfflineMessage.text = if (isOffline) {
+                "Offline Mode: Showing cached prayer times."
+            } else {
+                "Prayer times are up to date."
+            }
         }
 
         // Observe error messages
         viewModel.errorMessage.observe(viewLifecycleOwner) { errorMsg ->
+
             if (!errorMsg.isNullOrEmpty()) {
-                Toast.makeText(requireContext(), errorMsg, Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    requireContext(),
+                    errorMsg,
+                    Toast.LENGTH_LONG
+                ).show()
             }
+        }
+
+        // Observe Daily Prayer Reminder setting
+        settingsViewModel.reminderEnabled.observe(viewLifecycleOwner) { enabled ->
+
+            isUpdatingReminderSwitch = true
+            binding.switchReminder.isChecked = enabled
+            isUpdatingReminderSwitch = false
         }
     }
 
-    /**
-     * Sets up click event listeners for Change Zone, Retry, and Share buttons.
-     */
+    // Setup click listeners
     private fun setupListeners() {
-        // Change Zone button switches Bottom Navigation to Settings tab
+
+        // Change Zone button
         binding.btnChangeZone.setOnClickListener {
             (activity as? MainActivity)?.navigateToTab(R.id.nav_settings)
         }
 
-        // Retry button reloads prayer times on network error
+        // Retry button
         binding.btnRetry.setOnClickListener {
             viewModel.loadData()
         }
 
-        // Share button triggers implicit Intent to share today's prayer times
+        // Share Prayer Times button
         binding.btnShareToday.setOnClickListener {
             sharePrayerTimes()
         }
+
+        // Daily Prayer Reminder switch
+        binding.switchReminder.setOnCheckedChangeListener { _, isChecked ->
+
+            if (!isUpdatingReminderSwitch) {
+                settingsViewModel.setReminderEnabled(isChecked)
+            }
+        }
     }
 
-    /**
-     * Fires an implicit Intent (ACTION_SEND) to share today's prayer timetable via external apps.
-     */
+    // Share today's prayer timetable
     private fun sharePrayerTimes() {
+
         val zone = binding.tvZoneCode.text.toString()
         val date = binding.tvGregorianDate.text.toString()
         val prayers = viewModel.prayerList.value ?: emptyList()
@@ -150,6 +180,7 @@ class HomeFragment : Fragment() {
         if (prayers.isEmpty()) return
 
         val sb = StringBuilder()
+
         sb.append("Waktu Solat Hari Ini ($date)\n")
         sb.append("Zon: $zone\n\n")
 
@@ -165,12 +196,12 @@ class HomeFragment : Fragment() {
             putExtra(Intent.EXTRA_TEXT, sb.toString())
         }
 
-        startActivity(Intent.createChooser(shareIntent, "Kongsi Waktu Solat"))
+        startActivity(
+            Intent.createChooser(shareIntent, "Kongsi Waktu Solat")
+        )
     }
 
-    /**
-     * Cleans up ViewBinding reference when Fragment view is destroyed to prevent memory leaks.
-     */
+    // Clear ViewBinding
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

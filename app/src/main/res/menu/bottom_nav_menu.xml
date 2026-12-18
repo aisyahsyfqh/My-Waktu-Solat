@@ -4,16 +4,21 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home"
-        android:title="@string/title_prayer_times" />
+        android:title="Prayer Time" />
+
+    <item
+        android:id="@+id/nav_schedule"
+        android:icon="@drawable/ic_calendar"
+        android:title="Schedule" />
 
     <item
         android:id="@+id/nav_settings"
         android:icon="@drawable/ic_settings"
-        android:title="@string/title_settings" />
+        android:title="Zone" />
 
     <item
         android:id="@+id/nav_about"
         android:icon="@drawable/ic_info"
-        android:title="@string/title_about" />
+        android:title="About" />
 
 </menu>

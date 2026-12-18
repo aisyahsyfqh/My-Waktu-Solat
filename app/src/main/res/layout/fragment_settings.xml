@@ -1,99 +1,156 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light"
-    android:orientation="vertical">
+    android:background="#FAF8F3"
+    android:orientation="vertical"
+    tools:context=".ui.settings.SettingsFragment">
 
+    <!-- TOOLBAR -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/primary">
+        android:background="#174F4B">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:title="@string/title_settings"
-            app:titleTextColor="@color/white" />
+            app:title="Prayer Zone"
+            app:titleTextColor="#FFFFFF" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
+    <!-- MAIN CONTENT -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp">
 
+        <!-- INTRODUCTION -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Choose Your Prayer Zone"
+            android:textColor="#174F4B"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="14dp"
+            android:text="Select your location to get accurate prayer times."
+            android:textColor="#6F9189"
+            android:textSize="13sp" />
+
+        <!-- CURRENT ZONE -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            app:cardBackgroundColor="@color/card_background"
-            app:cardCornerRadius="12dp"
+            android:layout_marginBottom="18dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="14dp"
             app:cardElevation="2dp"
-            app:strokeWidth="0dp">
+            app:strokeColor="#E3E9E5"
+            app:strokeWidth="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="16dp">
+                android:padding="14dp">
+
+                <ImageView
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="#E8F0EB"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_settings"
+                    android:tint="#174F4B"
+                    android:contentDescription="Current zone" />
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/daily_reminder_title"
-                        android:textColor="@color/text_primary"
-                        android:textSize="16sp"
+                        android:text="CURRENT ZONE"
+                        android:textColor="#6F9189"
+                        android:textSize="10sp"
                         android:textStyle="bold" />
 
                     <TextView
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tvCurrentZoneCode"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/daily_reminder_desc"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
+                        android:layout_marginTop="4dp"
+                        android:textColor="#174F4B"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="TRG01 - Terengganu" />
+
+                    <TextView
+                        android:id="@+id/tvCurrentZoneArea"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:textColor="#343C3A"
+                        android:textSize="11sp"
+                        tools:text="Kuala Terengganu, Marang, Kuala Nerus" />
 
                 </LinearLayout>
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/switchReminder"
+                <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:background="#E8F0EB"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:text="Active"
+                    android:textColor="#174F4B"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
 
             </LinearLayout>
-
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- SELECT ZONE -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="@string/select_zone_title"
-            android:textColor="@color/text_primary"
+            android:layout_marginBottom="9dp"
+            android:text="Select Zone"
+            android:textColor="#174F4B"
             android:textSize="16sp"
             android:textStyle="bold" />
 
+        <!-- SEARCH -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="10dp"
+            app:boxBackgroundColor="#E8F0EB"
             app:boxCornerRadiusBottomEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp"
             app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusTopStart="12dp"
+            app:boxStrokeColor="#A9C0B7"
             app:hintEnabled="false">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -103,24 +160,57 @@
                 android:hint="@string/search_zone_hint"
                 android:inputType="text"
                 android:maxLines="1"
-                android:textSize="14sp" />
+                android:textColor="#343C3A"
+                android:textColorHint="#6F9189"
+                android:textSize="13sp" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- LOADING -->
         <ProgressBar
             android:id="@+id/progressBarZones"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:layout_gravity="center"
-            android:layout_marginVertical="20dp"
+            android:layout_marginVertical="10dp"
+            android:indeterminateTint="#6F9189"
             android:visibility="gone" />
 
+        <!-- ZONE LIST -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvZones"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
+            android:overScrollMode="never"
+            tools:itemCount="4"
             tools:listitem="@layout/item_zone" />
+
+    </LinearLayout>
+
+    <!-- CONFIRM BUTTON -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FAF8F3"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnConfirmZone"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Confirm Zone"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="#174F4B"
+            app:cornerRadius="14dp" />
 
     </LinearLayout>
 

@@ -19,8 +19,8 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /**
- * MainViewModel handles business logic and UI state management for the Home screen.
- * Survives Activity/Fragment configuration changes (such as screen rotation) without losing state.
+ * MainViewModel handles business logic and UI state management.
+ * Manages Home screen and Monthly Schedule data.
  */
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -39,27 +39,27 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _zoneState = MutableLiveData<String>()
     val zoneState: LiveData<String> = _zoneState
 
-    // LiveData holding formatted list of prayer display items for RecyclerView
+    // LiveData holding formatted list of prayer display items
     private val _prayerList = MutableLiveData<List<PrayerDisplayItem>>()
     val prayerList: LiveData<List<PrayerDisplayItem>> = _prayerList
 
-    // LiveData holding next prayer information (name, target Unix timestamp)
+    // LiveData holding next prayer information
     private val _nextPrayerInfo = MutableLiveData<NextPrayerInfo?>()
     val nextPrayerInfo: LiveData<NextPrayerInfo?> = _nextPrayerInfo
 
-    // LiveData holding the formatted live countdown string (e.g. "00:45:12")
+    // Live countdown string
     private val _countdownText = MutableLiveData<String>()
     val countdownText: LiveData<String> = _countdownText
 
-    // LiveData holding Hijri date string
+    // Hijri date
     private val _hijriDateText = MutableLiveData<String>()
     val hijriDateText: LiveData<String> = _hijriDateText
 
-    // LiveData holding Gregorian formatted date string
+    // Gregorian date
     private val _gregorianDateText = MutableLiveData<String>()
     val gregorianDateText: LiveData<String> = _gregorianDateText
 
-    // LiveData UI loading and offline indicators
+    // Home loading and offline indicators
     private val _isLoading = MutableLiveData<Boolean>()
     val isLoading: LiveData<Boolean> = _isLoading
 
@@ -69,7 +69,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _errorMessage = MutableLiveData<String?>()
     val errorMessage: LiveData<String?> = _errorMessage
 
-    // Background coroutine Job for the 1-second countdown ticker
+    // Monthly Schedule LiveData
+    private val _monthlySchedule = MutableLiveData<List<PrayerEntity>>()
+    val monthlySchedule: LiveData<List<PrayerEntity>> = _monthlySchedule
+
+    private val _scheduleLoading = MutableLiveData<Boolean>()
+    val scheduleLoading: LiveData<Boolean> = _scheduleLoading
+
+    private val _scheduleOffline = MutableLiveData<Boolean>()
+    val scheduleOffline: LiveData<Boolean> = _scheduleOffline
+
+    private val _scheduleError = MutableLiveData<String?>()
+    val scheduleError: LiveData<String?> = _scheduleError
+
+    // Background countdown ticker
     private var tickerJob: Job? = null
 
     // Room SQLite cached entities for today and tomorrow
@@ -77,16 +90,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private var tomorrowPrayerEntity: PrayerEntity? = null
 
     init {
-        // Load prayer schedule data on ViewModel instantiation
         loadData()
     }
 
     /**
-     * Loads monthly prayer times for the user's selected zone from Repository.
+     * Loads prayer times for the current month.
      * Updates LiveData observed by HomeFragment.
      */
     fun loadData() {
         val currentZone = pref.selectedZoneCode
+
         _zoneCode.value = currentZone
         _zoneName.value = pref.selectedZoneName
         _zoneState.value = pref.selectedZoneState
@@ -100,29 +113,46 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _errorMessage.value = null
 
         viewModelScope.launch {
-            val resource = repository.getMonthlyPrayerTimes(currentZone, year, month)
+            val resource = repository.getMonthlyPrayerTimes(
+                currentZone,
+                year,
+                month
+            )
+
             _isLoading.value = false
 
             when (resource) {
                 is Resource.Success -> {
                     _isOffline.value = resource.isOffline
+
                     val monthPrayers = resource.data
-                    todayPrayerEntity = monthPrayers.find { it.day == day }
-                    tomorrowPrayerEntity = monthPrayers.find { it.day == day + 1 }
+
+                    todayPrayerEntity = monthPrayers.find {
+                        it.day == day
+                    }
+
+                    tomorrowPrayerEntity = monthPrayers.find {
+                        it.day == day + 1
+                    }
 
                     todayPrayerEntity?.let { today ->
                         _hijriDateText.value = today.hijri
-                        _gregorianDateText.value = TimeUtils.formatDate(today.fajr)
+                        _gregorianDateText.value =
+                            TimeUtils.formatDate(today.fajr)
+
                         updateNextPrayerAndList()
                         startCountdownTicker()
                     } ?: run {
-                        _errorMessage.value = "No prayer times available for today."
+                        _errorMessage.value =
+                            "No prayer times available for today."
                     }
                 }
+
                 is Resource.Error -> {
                     _isOffline.value = true
                     _errorMessage.value = resource.message
                 }
+
                 is Resource.Loading -> {
                     _isLoading.value = true
                 }
@@ -131,44 +161,104 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
-     * Calculates the next upcoming prayer time and builds the display list highlighting the next prayer.
+     * Loads monthly prayer times for Schedule screen.
+     * Supports online API data and offline Room cache.
      */
-    private fun updateNextPrayerAndList() {
-        val today = todayPrayerEntity ?: return
-        val nowSeconds = System.currentTimeMillis() / 1000
-        val nextInfo = PrayerCountdownHelper.getNextPrayer(today, tomorrowPrayerEntity, nowSeconds)
-        _nextPrayerInfo.value = nextInfo
-        _prayerList.value = PrayerCountdownHelper.getDisplayList(today, nextInfo)
+    fun loadMonthlySchedule(year: Int, monthNumber: Int) {
+
+        val currentZone = pref.selectedZoneCode
+
+        _zoneCode.value = currentZone
+        _zoneName.value = pref.selectedZoneName
+        _zoneState.value = pref.selectedZoneState
+
+        _scheduleLoading.value = true
+        _scheduleError.value = null
+
+        viewModelScope.launch {
+
+            val resource = repository.getMonthlyPrayerTimes(
+                currentZone,
+                year,
+                monthNumber
+            )
+
+            _scheduleLoading.value = false
+
+            when (resource) {
+
+                is Resource.Success -> {
+                    _monthlySchedule.value = resource.data
+                    _scheduleOffline.value = resource.isOffline
+                }
+
+                is Resource.Error -> {
+                    _monthlySchedule.value = emptyList()
+                    _scheduleOffline.value = true
+                    _scheduleError.value = resource.message
+                }
+
+                is Resource.Loading -> {
+                    _scheduleLoading.value = true
+                }
+            }
+        }
     }
 
     /**
-     * Starts a 1-second interval Coroutine timer job that decrements the remaining time
-     * until the next upcoming prayer, updating the countdown LiveData smoothly.
+     * Calculates the next upcoming prayer and builds display list.
+     */
+    private fun updateNextPrayerAndList() {
+        val today = todayPrayerEntity ?: return
+
+        val nowSeconds = System.currentTimeMillis() / 1000
+
+        val nextInfo = PrayerCountdownHelper.getNextPrayer(
+            today,
+            tomorrowPrayerEntity,
+            nowSeconds
+        )
+
+        _nextPrayerInfo.value = nextInfo
+
+        _prayerList.value =
+            PrayerCountdownHelper.getDisplayList(today, nextInfo)
+    }
+
+    /**
+     * Starts a 1-second interval countdown ticker.
      */
     private fun startCountdownTicker() {
         tickerJob?.cancel()
+
         tickerJob = viewModelScope.launch {
             while (isActive) {
+
                 val nextInfo = _nextPrayerInfo.value
                 val nowSeconds = System.currentTimeMillis() / 1000
+
                 if (nextInfo != null) {
-                    val remainingSeconds = nextInfo.targetTimestamp - nowSeconds
+
+                    val remainingSeconds =
+                        nextInfo.targetTimestamp - nowSeconds
+
                     if (remainingSeconds <= 0) {
-                        // Countdown reached 0; recalculate next prayer (e.g. rollover to next prayer)
                         updateNextPrayerAndList()
                     } else {
-                        // Update remaining time formatted string
-                        _countdownText.value = TimeUtils.formatCountdown(remainingSeconds * 1000)
+                        _countdownText.value =
+                            TimeUtils.formatCountdown(
+                                remainingSeconds * 1000
+                            )
                     }
                 }
+
                 delay(1000)
             }
         }
     }
 
     /**
-     * Lifecycle callback invoked when ViewModel is destroyed.
-     * Cancels the active ticker coroutine job to prevent memory leaks.
+     * Cancels the countdown ticker when ViewModel is destroyed.
      */
     override fun onCleared() {
         super.onCleared()

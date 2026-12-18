@@ -1,29 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light"
-    android:orientation="vertical">
+    android:background="#FAF8F3"
+    android:orientation="vertical"
+    tools:context=".ui.about.AboutFragment">
 
+    <!-- APP BAR -->
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/primary">
+        android:background="#174F4B"
+        android:elevation="3dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             app:title="@string/title_about"
-            app:titleTextColor="@color/white" />
+            app:titleTextColor="#FFFFFF" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
+    <!-- MAIN CONTENT -->
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="false"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -31,14 +39,16 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- APP INFORMATION CARD -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/card_background"
+                app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="1dp"
+                app:strokeColor="#E3E9E5"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -47,50 +57,58 @@
                     android:orientation="vertical"
                     android:padding="24dp">
 
+                    <!-- App Logo -->
                     <ImageView
-                        android:layout_width="72dp"
-                        android:layout_height="72dp"
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
                         android:contentDescription="@string/app_name"
-                        android:src="@mipmap/ic_launcher" />
+                        android:src="@mipmap/ic_launcher"
+                        android:scaleType="fitCenter" />
 
+                    <!-- App Name -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="@string/app_name"
-                        android:textColor="@color/primary"
+                        android:textColor="#174F4B"
                         android:textSize="22sp"
                         android:textStyle="bold" />
 
+                    <!-- Version -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="3dp"
                         android:text="Version 1.0.0"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="#82918B"
                         android:textSize="13sp" />
 
+                    <!-- Description -->
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="14dp"
                         android:gravity="center"
                         android:text="@string/about_app_description"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13sp" />
+                        android:textColor="#343C3A"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="3dp" />
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- DATA PROVIDER CARD -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="@color/card_background"
+                app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="1dp"
+                app:strokeColor="#E3E9E5"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -102,40 +120,45 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/data_source_title"
-                        android:textColor="@color/primary"
+                        android:textColor="#174F4B"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="8dp"
                         android:text="@string/data_source_desc"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13sp" />
+                        android:textColor="#343C3A"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="3dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnVisitApi"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="14dp"
                         android:text="@string/btn_visit_api"
-                        android:textColor="@color/primary"
-                        app:strokeColor="@color/primary" />
+                        android:textColor="#174F4B"
+                        app:strokeColor="#174F4B"
+                        app:strokeWidth="1dp"
+                        app:cornerRadius="8dp" />
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- OFFLINE CACHING CARD -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                app:cardBackgroundColor="@color/card_background"
+                android:layout_marginBottom="20dp"
+                app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="0dp">
+                app:cardElevation="1dp"
+                app:strokeColor="#E3E9E5"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -147,30 +170,35 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/offline_cache_info_title"
-                        android:textColor="@color/primary"
+                        android:textColor="#174F4B"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="8dp"
                         android:text="@string/offline_cache_info_desc"
-                        android:textColor="@color/text_primary"
-                        android:textSize="13sp" />
+                        android:textColor="#343C3A"
+                        android:textSize="13sp"
+                        android:lineSpacingExtra="3dp" />
 
                 </LinearLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- SHARE APP BUTTON -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnShareApp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingVertical="12dp"
                 android:text="@string/btn_share_app"
-                android:textColor="@color/white"
-                app:cornerRadius="12dp" />
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                app:backgroundTint="#174F4B"
+                app:cornerRadius="12dp"
+                app:elevation="2dp" />
 
         </LinearLayout>
 

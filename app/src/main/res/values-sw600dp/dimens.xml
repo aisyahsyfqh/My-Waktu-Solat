@@ -1,3 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- ================================= -->
+    <!-- MY WAKTU SOLAT - TABLET DIMENSIONS -->
+    <!-- ================================= -->
+
+    <!-- GREETING AND DATE -->
+    <dimen name="home_greeting_size">26sp</dimen>
+    <dimen name="home_date_size">20sp</dimen>
+    <dimen name="home_hijri_size">17sp</dimen>
+
+    <!-- MOSQUE IMAGE -->
+    <dimen name="home_mosque_width">190dp</dimen>
+    <dimen name="home_mosque_height">125dp</dimen>
+
+    <!-- LOCATION -->
+    <dimen name="home_zone_code_size">21sp</dimen>
+    <dimen name="home_zone_area_size">17sp</dimen>
+    <dimen name="home_change_button_size">16sp</dimen>
+    <dimen name="home_change_button_height">48dp</dimen>
+
+    <!-- DAILY PRAYER REMINDER -->
+    <dimen name="home_reminder_title_size">21sp</dimen>
+    <dimen name="home_reminder_desc_size">16sp</dimen>
+
+    <!-- OFFLINE STATUS AND RETRY -->
+    <dimen name="home_offline_size">18sp</dimen>
+    <dimen name="home_retry_size">16sp</dimen>
+    <dimen name="home_retry_height">48dp</dimen>
+
+    <!-- HOME CARD SPACING -->
+    <dimen name="home_card_padding">24dp</dimen>
+    <dimen name="home_section_spacing">20dp</dimen>
+
+    <!-- ================================= -->
+    <!-- PRAYER TIMES - TABLET DIMENSIONS -->
+    <!-- ================================= -->
+
+    <dimen name="prayer_item_margin">14dp</dimen>
+    <dimen name="prayer_item_corner">16dp</dimen>
+    <dimen name="prayer_item_padding">24dp</dimen>
+    <dimen name="prayer_item_padding_vertical">20dp</dimen>
+
+    <dimen name="prayer_name_size">22sp</dimen>
+    <dimen name="prayer_time_size">22sp</dimen>
+    <dimen name="prayer_badge_size">13sp</dimen>
+
 </resources>

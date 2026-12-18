@@ -1,3 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <style name="Theme.MyWaktuSolat.Splash"
+        parent="Theme.MyWaktuSolat">
+
+        <!-- Splash Screen Background -->
+        <item name="android:windowSplashScreenBackground">#FAF8F3</item>
+
+        <!-- System Splash Logo -->
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+
+    </style>
+
 </resources>

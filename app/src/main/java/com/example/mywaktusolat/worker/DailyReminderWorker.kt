@@ -7,6 +7,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
@@ -47,6 +48,7 @@ class DailyReminderWorker(
             ).apply {
                 description = context.getString(R.string.notification_channel_desc)
             }
+
             notificationManager.createNotificationChannel(channel)
         }
 
@@ -63,15 +65,18 @@ class DailyReminderWorker(
     }
 
     companion object {
+
         const val NOTIFICATION_ID = 1001
         private const val WORK_NAME = "DailyPrayerReminderWork"
 
         /**
-         * Schedules a 24-hour periodic background worker task via WorkManager.
+         * Schedules a 24-hour periodic worker task via WorkManager.
          */
         fun schedule(context: Context) {
-            val workRequest = PeriodicWorkRequestBuilder<DailyReminderWorker>(24, TimeUnit.HOURS)
-                .build()
+            val workRequest =
+                PeriodicWorkRequestBuilder<DailyReminderWorker>(
+                    24, TimeUnit.HOURS
+                ).build()
 
             WorkManager.getInstance(context).enqueueUniquePeriodicWork(
                 WORK_NAME,
@@ -85,6 +90,17 @@ class DailyReminderWorker(
          */
         fun cancel(context: Context) {
             WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME)
+        }
+
+        /**
+         * Runs a one-time worker for testing notification.
+         */
+        fun testNow(context: Context) {
+            val testRequest =
+                OneTimeWorkRequestBuilder<DailyReminderWorker>()
+                    .build()
+
+            WorkManager.getInstance(context).enqueue(testRequest)
         }
     }
 }

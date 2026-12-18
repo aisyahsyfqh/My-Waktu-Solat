@@ -1,3 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- HOME - PHONE -->
+
+    <dimen name="home_greeting_size">16sp</dimen>
+    <dimen name="home_date_size">13sp</dimen>
+    <dimen name="home_hijri_size">11sp</dimen>
+
+    <dimen name="home_mosque_width">145dp</dimen>
+    <dimen name="home_mosque_height">120dp</dimen>
+
+    <dimen name="home_zone_code_size">14sp</dimen>
+    <dimen name="home_zone_area_size">11sp</dimen>
+    <dimen name="home_change_button_size">12sp</dimen>
+    <dimen name="home_change_button_height">38dp</dimen>
+
+    <dimen name="home_reminder_title_size">13sp</dimen>
+    <dimen name="home_reminder_desc_size">11sp</dimen>
+
+    <dimen name="home_offline_size">12sp</dimen>
+    <dimen name="home_retry_size">11sp</dimen>
+    <dimen name="home_retry_height">36dp</dimen>
+
+    <dimen name="home_card_padding">16dp</dimen>
+    <dimen name="home_section_spacing">12dp</dimen>
+
+
+    <!-- PRAYER TIMES - PHONE -->
+
+    <dimen name="prayer_item_margin">10dp</dimen>
+    <dimen name="prayer_item_corner">12dp</dimen>
+    <dimen name="prayer_item_padding">16dp</dimen>
+    <dimen name="prayer_item_padding_vertical">14dp</dimen>
+
+    <dimen name="prayer_name_size">16sp</dimen>
+    <dimen name="prayer_time_size">16sp</dimen>
+    <dimen name="prayer_badge_size">10sp</dimen>
+
 </resources>
